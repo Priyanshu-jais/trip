@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Keralaaa Trip</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet"><style id="css">
+/* VOICE everyday: a trip wallet four friends carry and edit
+   IDEA a booklet of bus tickets and stay vouchers, torn stubs and all
+   PICTURE the route as a line of stops: city blocks, tea hills, the sea
+   COLOUR tea green band, white ground, bougainvillea pink accent, sea blue support
+   TYPE Fraunces display + DM Sans text
+   LAYOUT green band with title and route, sticky tabs, one column of tickets; phone stacks the same */
+:root{color-scheme:light dark;--bg:light-dark(#fbfdfb,#0d1612);--ink:light-dark(#13231a,#e6efe9);--mute:light-dark(#5a6b61,#9db1a4);--tea:light-dark(#1d5639,#123a26);--tea2:light-dark(#2f7a52,#3d8f63);--leaf:light-dark(#e6f2ea,#15261d);--card:light-dark(#ffffff,#121e18);--line:light-dark(#d5e2d9,#2a3c32);--pink:light-dark(#d4306c,#ff6c9c);--sea:light-dark(#1b7b96,#4fb4cf);--sand:light-dark(#f3e2bd,#5a4a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+a{color:inherit}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body class="ro">
+<div id="chrome">
+<style>
+.hero{background:var(--tea);color:#fff;padding-top:clamp(24px,4vw,44px)}
+.hero h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+.hero p{margin:6px 0 0;color:#d6eadc;font-size:16px}
+.fig{position:relative;height:210px;margin-top:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .stop{cursor:pointer}
+.fig .stop:hover circle.dot{fill:var(--pink)}
+</style>
+<header class="hero"><div class="wrap">
+<h1>Keralaaa Trip</h1>
+<p>23–29 Dec · Bangalore, Munnar, Pondicherry and home · Aarthi, Ayesha, Priyanshu, Uday</p>
+<div class="fig"><svg id="route" role="img" aria-label="Route: Bangalore to Munnar to Pondicherry to Bangalore"></svg></div>
+</div></header>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;padding-top:10px}
+.tabs a{flex:1;text-align:center;text-decoration:none;font-weight:700;padding:10px 8px 12px;border-bottom:3px solid transparent;color:var(--mute)}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--pink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 13px;min-height:36px;cursor:pointer;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--tea);color:#fff;border-color:var(--tea)}
+.chips .sep{width:1px;background:var(--line);margin:4px 4px}
+.save{font-size:13px;color:var(--mute);margin-left:auto;align-self:center;white-space:nowrap}
+</style>
+<nav class="bar"><div class="wrap">
+<div class="tabs"><a href="#plan" data-v="plan">Plan</a><a href="#places" data-v="places">Places</a><a href="#money" data-v="money">Money</a></div>
+<div class="chips" id="chips"></div>
+</div></nav>
+<style>
+main{padding-block:18px 60px}
+.tk{display:grid;grid-template-columns:76px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.stub{position:relative;background:var(--leaf);display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 6px;border-right:2px dashed var(--line)}
+.stub::before,.stub::after{content:"";position:absolute;right:-9px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.stub::before{top:-9px}.stub::after{bottom:-9px}
+.stub .n{font:800 28px/1 Fraunces,serif;color:var(--tea2)}
+.stub svg{width:26px;height:26px;color:var(--tea2)}
+.stub .kd{font-size:12px;font-weight:700;color:var(--mute)}
+.k-stay .stub{background:color-mix(in srgb,var(--pink) 12%,var(--card))}.k-stay .stub .n,.k-stay .stub svg{color:var(--pink)}
+.k-drop .stub{background:color-mix(in srgb,var(--sea) 12%,var(--card))}.k-drop .stub .n,.k-drop .stub svg{color:var(--sea)}
+.bd{padding:14px 16px 14px 18px}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--tea2);color:#fff}
+.s-todo .pill{background:var(--pink)}
+.city{font-size:13px;color:var(--mute);font-weight:600}
+.tk h3{font-size:clamp(22px,3.4vw,27px);font-weight:700}
+.op{margin:2px 0 8px;color:var(--mute);font-size:15px}
+.when{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:16px}
+.when b{font-size:18px}
+.when span{color:var(--mute)}
+.pl{display:flex;gap:6px;margin:8px 0 0;font-size:15px}
+.pl svg{flex:none;width:16px;height:16px;margin-top:4px;color:var(--pink)}
+.dt{margin:8px 0 0;padding-left:18px;font-size:15px;color:var(--mute)}
+.dt li{margin:2px 0}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:700;font-size:14px;cursor:pointer}
+.btn.go{background:var(--tea);color:#fff;border-color:var(--tea)}
+.btn.ghost{background:transparent;color:var(--mute);margin-left:auto}
+.add{width:100%;justify-content:center;border-style:dashed;color:var(--mute);min-height:48px}
+.empty{color:var(--mute);padding:20px 0}
+.pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.pc h3{font-size:20px}
+.pc p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.pc .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pc.done{opacity:.6}.pc.done h3{text-decoration:line-through}
+.tick{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.tick input{width:20px;height:20px;accent-color:var(--tea2)}
+.grp{font:700 22px/1.1 Fraunces,serif;margin:22px 0 10px}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-bottom:16px}
+.tot div{background:var(--leaf);border-radius:14px;padding:12px 14px}
+.tot b{display:block;font:800 clamp(24px,4vw,30px)/1.1 Fraunces,serif;white-space:nowrap}
+.tot div:nth-child(4){background:color-mix(in srgb,var(--pink) 14%,var(--card))}
+.tot span{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-size:13px;color:var(--mute);font-weight:700;background:var(--leaf)}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.due{color:var(--pink);font-weight:700}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.pp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center}
+.av{grid-row:span 2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 18px/1 Fraunces,serif}
+.pp b{font-size:17px}.pp .sm{font-size:13px;color:var(--mute)}
+.pp .net{grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-weight:700;font-size:15px}
+.pos{color:var(--tea2)}.neg{color:var(--pink)}.zero{color:var(--mute)}
+.set{display:grid;gap:8px}
+.tx{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--leaf);border-radius:14px;padding:12px 14px;font-size:16px}
+.tx .ar{color:var(--mute)}.tx b.amt{margin-left:auto;font:800 22px/1 Fraunces,serif;white-space:nowrap}
+.sq{background:var(--leaf);border-radius:14px;padding:14px;color:var(--mute)}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.ex h3{font-size:19px}.ex .pay{font-size:15px;margin:2px 0}.ex .pay .z{color:var(--pink);font-weight:600}
+.ex .rt{text-align:right}.ex .rt b{display:block;font:800 22px/1.1 Fraunces,serif;white-space:nowrap}
+.ex .rt .due{font-size:13px;white-space:nowrap}
+.sp{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.sp span{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--leaf);color:var(--mute)}
+.ex small{grid-column:1/-1;color:var(--mute);font-size:13px}
+.ex .act{grid-column:1/-1;margin-top:2px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px;align-items:center;margin:6px 0}
+.prow input{width:100%;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:right}
+.spc{display:flex;flex-wrap:wrap;gap:8px}
+.spc label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;min-height:40px;cursor:pointer;font-weight:600}
+.spc input{width:18px;height:18px;accent-color:var(--tea2)}
+
+@media(max-width:600px){.tk{grid-template-columns:58px minmax(0,1fr)}.stub .n{font-size:22px}.bd{padding:12px 12px 12px 14px}.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 12px;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;text-align:left}.stack td.w{display:block;text-align:left}.stack td.w::before{content:none}}
+</style>
+<main class="wrap" id="view" aria-live="polite"></main>
+<p class="cp">Copy saved 7 Dec. The live, editable version is the shared Claude page.</p>
+<style>
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(5,15,10,.45);display:grid;place-items:end center}
+.sheet[hidden]{display:none}
+.sh{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px max(16px,4vw) 22px}
+@media(min-width:700px){.sheet{place-items:center}.sh{border-radius:18px}}
+.sh h2{font-size:26px;margin-bottom:10px}
+.fld{display:block;margin:10px 0}
+.fld span{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.fld input,.fld textarea,.fld select{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.fld textarea{min-height:90px;resize:vertical}
+.shb{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.del{color:var(--pink)!important;border-color:var(--pink)!important}
+.ro [data-edit],.ro [data-add]{display:none}
+.cp{font-size:13px;color:var(--mute);text-align:center;padding:0 16px 32px}
+</style>
+<div class="sheet" id="sheet" hidden><form class="sh" id="form"><h2 id="fh">Edit</h2><div id="ff"></div><div class="shb"><button class="btn go" type="submit">Save</button><button class="btn" type="button" id="cancel">Cancel</button><button class="btn ghost del" type="button" id="del">Delete</button></div></form></div>
+</div>
+<script type="application/json" id="data">{"items":[{"id":"t1","kind":"travel","city":"blr","status":"booked","title":"Bangalore → Munnar","op":"Royal Travels · Non-AC sleeper (2+1)","when":"Wed 23 Dec, 10:10 PM","until":"Thu 24 Dec, ~9:15 AM","place":"Board at HSR Layout, in front of the Hanuman Temple (pickup van). Be there by 9:40 PM.","details":"Seats L5 · 5L · L8 · L9\nOperator: 9945046283 / 7338556684\n1 bag up to 10 kg + 1 small bag up to 5 kg each\nCarry your e-ticket and an ID","map":"https://www.google.com/maps/search/?api=1&query=Hanuman+Temple+HSR+Layout+Bengaluru","dir":""},{"id":"t2","kind":"drop","city":"munnar","status":"booked","title":"Get off in Munnar","op":"Anubam Travels","when":"Thu 24 Dec, ~9:15 AM","until":"","place":"Near Tata Tea Football Ground, Cochin Main Road, Old Munnar","details":"Hotel is about 3–4 km away, 10–15 min by auto or cab\nAsk Greenleaf to send a pickup","map":"https://www.google.com/maps/search/?api=1&query=Tata+Tea+Football+Ground+Old+Munnar+Kerala","dir":"https://www.google.com/maps/dir/?api=1&origin=Tata+Tea+Football+Ground+Old+Munnar+Kerala&destination=Greenleaf+Holidays+Pothamedu+Munnar+Kerala&travelmode=driving"},{"id":"s1","kind":"stay","city":"munnar","status":"booked","title":"Greenleaf Holidays","op":"Single suite · breakfast included","when":"Check-in Thu 24 Dec, 12 PM","until":"Check-out Sat 26 Dec, 11 AM","place":"Headworks Dam → Pothamedu, 4 km from Munnar town","details":"Quiet hours 9 PM–7 AM\nBreakfast 7:30–9 AM · Dinner 7–9 PM\nCampfire on request: 7–8 or 8–9 PM\nTo fix: checkout says \"Sept 26\"; update to 4 adults","map":"https://maps.app.goo.gl/KTsXNmqQfPpcTxA39a","dir":""},{"id":"t3","kind":"travel","city":"munnar","status":"booked","title":"Munnar → Pondicherry","op":"PKR Travels · Non-AC sleeper (2+1)","when":"Sat 26 Dec, 5:00 PM","until":"Sun 27 Dec, ~5:35 AM","place":"Board: pickup van or jeep near the Post Office, Devikulam Jeep Stand, Munnar (Umamani Travels). Be there by 4:30 PM.","details":"Seats L10 Ayesha · L12W Priyanshu · L13 Aarthi · L15W Uday\nDrop: Sai Ram Travels, 248 Maraimalai Adigal Salai, Pondicherry\nBoarding contact: 8681818363 / 8946088642 / 9698822239\nStarts with a van or jeep to the main bus, so keep bags ready","map":"https://www.google.com/maps/search/?api=1&query=Post+Office+Munnar+Kerala","dir":"https://www.google.com/maps/dir/?api=1&origin=248+Maraimalai+Adigal+Salai+Pondicherry&destination=11+2nd+Cross+Rd+Appavou+Nagar+Vazhakulam+Puducherry+605001&travelmode=driving"},{"id":"s2","kind":"stay","city":"pondy","status":"booked","title":"Sara Home Stay","op":"1 room for 4 · 2 nights","when":"Arrive Sun 27 Dec, ~5:45 AM","until":"Leave Mon 28 Dec","place":"11, 2nd Cross Rd, Appavou Nagar, Vazhakulam, Heritage Town","details":"Rated 4.9 on Google (26 reviews)\nTell the host you reach around 5:45 AM on the 27th\nAsk to keep luggage after check-out on the 28th","map":"https://www.google.com/maps/search/?api=1&query=11+2nd+Cross+Rd+Appavou+Nagar+Vazhakulam+Puducherry+605001","dir":"https://www.google.com/maps/dir/?api=1&origin=Pondicherry+New+Bus+Stand&destination=11+2nd+Cross+Rd+Appavou+Nagar+Vazhakulam+Puducherry+605001&travelmode=driving"},{"id":"t4","kind":"travel","city":"pondy","status":"booked","title":"Pondicherry → Bangalore","op":"KSRTC Pallakki · Non-AC sleeper","when":"Mon 28 Dec, 10:00 PM","until":"Tue 29 Dec, early morning","place":"Board at Pondicherry Bus Stand. Be there by 9:45 PM.","details":"PNR KS25366917 · Trip code 2200POCBNG\nSeats 8 and 7: Priyanshu, Uday\nAarthi, Ayesha: booked on a separate ticket (add seat numbers)\nCarry the e-ticket and an original ID\nKSRTC enquiry: 080-26252625","map":"https://www.google.com/maps/search/?api=1&query=Pondicherry+New+Bus+Stand","dir":"https://www.google.com/maps/dir/?api=1&origin=11+2nd+Cross+Rd+Appavou+Nagar+Vazhakulam+Puducherry+605001&destination=Pondicherry+New+Bus+Stand&travelmode=driving"}],"places":[{"id":"p1","city":"munnar","title":"Mattupetty Dam","why":"Lake with tea hills all around","map":"https://www.google.com/maps/search/?api=1&query=Mattupetty+Dam+Munnar","done":false},{"id":"p2","city":"munnar","title":"Echo Point","why":"Lakeside stop on the Top Station road","map":"https://www.google.com/maps/search/?api=1&query=Echo+Point+Munnar","done":false},{"id":"p3","city":"munnar","title":"Kundala Lake","why":"Calm lake, pedal boats, pine trees","map":"https://www.google.com/maps/search/?api=1&query=Kundala+Lake+Munnar","done":false},{"id":"p4","city":"munnar","title":"Top Station","why":"Layered valley views, best at sunset","map":"https://www.google.com/maps/search/?api=1&query=Top+Station+Munnar","done":false},{"id":"p5","city":"munnar","title":"Kolukkumalai","why":"Sunrise above the clouds; jeep from Suryanelli","map":"https://www.google.com/maps/search/?api=1&query=Kolukkumalai+Tea+Estate","done":false},{"id":"p6","city":"munnar","title":"Eravikulam National Park","why":"Grassland hills; book tickets online","map":"https://www.google.com/maps/search/?api=1&query=Eravikulam+National+Park","done":false},{"id":"p7","city":"munnar","title":"Tea Museum (KDHP)","why":"How Munnar tea is made, plus a tea shop","map":"https://www.google.com/maps/search/?api=1&query=KDHP+Tea+Museum+Munnar","done":false},{"id":"p8","city":"munnar","title":"Attukal Waterfalls","why":"Short drive from the hotel","map":"https://www.google.com/maps/search/?api=1&query=Attukal+Waterfalls+Munnar","done":false},{"id":"p9","city":"munnar","title":"Pothamedu Viewpoint","why":"Right by the hotel; tea slopes and valley","map":"https://www.google.com/maps/search/?api=1&query=Pothamedu+View+Point+Munnar","done":false},{"id":"p10","city":"munnar","title":"Lockhart Gap viewpoint","why":"Huge valley views along Gap Road","map":"https://www.google.com/maps/search/?api=1&query=Lockhart+Gap+View+Point+Munnar","done":false},{"id":"p11","city":"munnar","title":"Anayirangal Dam","why":"Tea slopes around blue water","map":"https://www.google.com/maps/search/?api=1&query=Anayirangal+Dam","done":false},{"id":"p12","city":"munnar","title":"Munnar town bazaar","why":"Tea, spices, homemade chocolates, oils","map":"https://www.google.com/maps/search/?api=1&query=Munnar+Main+Bazaar","done":false},{"id":"p13","city":"pondy","title":"Rock Beach & Promenade","why":"Sunrise over the sea, Gandhi statue, lighthouse","map":"https://www.google.com/maps/search/?api=1&query=Rock+Beach+Pondicherry","done":false},{"id":"p14","city":"pondy","title":"French Quarter streets","why":"Rue Dumas, Romain Rolland, Suffren: yellow walls and bougainvillea","map":"https://www.google.com/maps/search/?api=1&query=Rue+Dumas+White+Town+Pondicherry","done":false},{"id":"p15","city":"pondy","title":"Aurobindo Ashram","why":"Quiet courtyard in the heart of town","map":"https://www.google.com/maps/search/?api=1&query=Sri+Aurobindo+Ashram+Pondicherry","done":false},{"id":"p16","city":"pondy","title":"Manakula Vinayagar Temple","why":"Painted temple close to the beach","map":"https://www.google.com/maps/search/?api=1&query=Manakula+Vinayagar+Temple+Pondicherry","done":false},{"id":"p17","city":"pondy","title":"Basilica of the Sacred Heart","why":"Gothic church with stained glass","map":"https://www.google.com/maps/search/?api=1&query=Basilica+of+the+Sacred+Heart+of+Jesus+Pondicherry","done":false},{"id":"p18","city":"pondy","title":"Paradise Beach","why":"Boat through the backwaters from Chunnambar","map":"https://www.google.com/maps/search/?api=1&query=Chunnambar+Boat+House+Pondicherry","done":false},{"id":"p19","city":"pondy","title":"Serenity Beach","why":"Fishing boats and surfers at sunrise","map":"https://www.google.com/maps/search/?api=1&query=Serenity+Beach+Pondicherry","done":false},{"id":"p20","city":"pondy","title":"Auroville & Matrimandir viewpoint","why":"The golden globe in the forest","map":"https://www.google.com/maps/search/?api=1&query=Matrimandir+Viewing+Point+Auroville","done":false},{"id":"p21","city":"pondy","title":"Goubert Market & MG Road","why":"Shopping, street food, local market","map":"https://www.google.com/maps/search/?api=1&query=Goubert+Market+Pondicherry","done":false}],"money":[{"id":"m1","what":"Bus · Bangalore → Munnar","total":8124,"payers":{"Aarthi":2031,"Ayesha":2031,"Priyanshu":2031,"Uday":2031},"split":["Aarthi","Ayesha","Priyanshu","Uday"],"note":""},{"id":"m2","what":"Greenleaf Holidays, Munnar","total":7000,"payers":{},"split":["Aarthi","Ayesha","Priyanshu","Uday"],"note":"₹3,000 advance already paid: add who paid it. Balance at check-in: their message says ₹3,700, ₹7,000 − ₹3,000 = ₹4,000."},{"id":"m6","what":"Bus · Munnar → Pondicherry","total":7140,"payers":{"Aarthi":1785,"Ayesha":1785,"Priyanshu":1785,"Uday":1785},"split":["Aarthi","Ayesha","Priyanshu","Uday"],"note":""},{"id":"m3","what":"Sara Home Stay, Pondicherry","total":4000,"payers":{},"split":["Aarthi","Ayesha","Priyanshu","Uday"],"note":"₹500 advance due 20 Dec, rest at check-in"},{"id":"m4","what":"Bus · Pondicherry → Bangalore","total":1433,"payers":{},"split":["Priyanshu","Uday"],"note":"Priyanshu and Uday's ticket: add who paid"},{"id":"m5","what":"Bus · Pondicherry → Bangalore","total":1433,"payers":{},"split":["Aarthi","Ayesha"],"note":"Aarthi and Ayesha's ticket: add who paid"}],"people":["Aarthi","Ayesha","Priyanshu","Uday"]}</script>
+<script id="app">{
+const $=s=>document.querySelector(s);
+const HEAD='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Keralaaa Trip</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">';
+const CHROME=$('#chrome').outerHTML, CSS=$('#css').textContent, APP=$('#app').textContent;
+let S=JSON.parse($('#data').textContent);
+const CITY={blr:'Bangalore',munnar:'Munnar',pondy:'Pondicherry'};
+const KIND={travel:'Bus',drop:'Get off',stay:'Stay'};
+const ICON={travel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></svg>',drop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',stay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 19V7M3 13h18v6M21 19v-4M7 13v-3h6a3 3 0 0 1 3 3"/></svg>'};
+const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ok=u=>/^https:\/\//.test(u||'');
+const rs=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN');
+let F={city:'all',kind:'all',status:'all',hide:false};
+try{Object.assign(F,JSON.parse(localStorage.getItem('kt-f')||'{}'))}catch(e){}
+const keep=()=>{try{localStorage.setItem('kt-f',JSON.stringify(F))}catch(e){}};
+const view=()=>['plan','places','money'].includes(location.hash.slice(1))?location.hash.slice(1):'plan';
+let art=null,writable=true;
+const say=t=>{const e=$('#svst');if(e)e.textContent=t};
+
+function chip(k,v,label){return `<button class="chip" data-k="${k}" data-v="${v}" aria-pressed="${F[k]===v}">${label}</button>`}
+function chips(){
+  const v=view();let h=chip('city','all','All')+chip('city','blr','Bangalore')+chip('city','munnar','Munnar')+chip('city','pondy','Pondicherry');
+  if(v==='plan')h+='<span class="sep"></span>'+chip('kind','travel','Buses')+chip('kind','stay','Stays')+'<span class="sep"></span>'+chip('status','booked','Booked')+chip('status','todo','To book');
+  if(v==='places')h+='<span class="sep"></span>'+`<button class="chip" data-k="hide" data-v="1" aria-pressed="${F.hide}">Hide visited</button>`;
+  if(v==='money')h='';
+  $('#chips').innerHTML=h+'<span class="save" id="svst"></span>';
+}
+function ticket(it,i){
+  const det=(it.details||'').split('\n').filter(Boolean).map(l=>`<li>${esc(l)}</li>`).join('');
+  return `<article class="tk k-${esc(it.kind)} s-${esc(it.status)}"><div class="stub"><span class="n">${i+1}</span>${ICON[it.kind]||ICON.drop}<span class="kd">${esc(KIND[it.kind]||'')}</span></div><div class="bd">
+  <div class="top"><span class="pill">${it.status==='todo'?'To book':'Booked'}</span><span class="city">${esc(CITY[it.city]||'')}</span></div>
+  <h3>${esc(it.title)}</h3>${it.op?`<p class="op">${esc(it.op)}</p>`:''}
+  ${it.when?`<div class="when"><b>${esc(it.when)}</b>${it.until?`<span>→ ${esc(it.until)}</span>`:''}</div>`:''}
+  ${it.place?`<p class="pl">${PIN}<span>${esc(it.place)}</span></p>`:''}
+  ${det?`<ul class="dt">${det}</ul>`:''}
+  <div class="act">${ok(it.map)?`<a class="btn go" href="${esc(it.map)}" target="_blank" rel="noopener">Open in Maps</a>`:''}${ok(it.dir)?`<a class="btn" href="${esc(it.dir)}" target="_blank" rel="noopener">Directions</a>`:''}<button class="btn ghost" data-edit="items:${esc(it.id)}">Edit</button></div>
+  </div></article>`;
+}
+function plan(){
+  const all=S.items;const list=all.filter(it=>(F.city==='all'||it.city===F.city)&&(F.kind==='all'||(F.kind==='travel'?it.kind!=='stay':it.kind==='stay'))&&(F.status==='all'||it.status===F.status));
+  return (list.length?list.map(it=>ticket(it,all.indexOf(it))).join(''):'<p class="empty">Nothing matches these filters.</p>')+'<button class="btn add" data-add="items">+ Add a bus or stay</button>';
+}
+function places(){
+  let h='';for(const c of ['munnar','pondy','blr']){
+    if(F.city!=='all'&&F.city!==c)continue;
+    const l=S.places.filter(p=>p.city===c&&!(F.hide&&p.done));if(!l.length)continue;
+    h+=`<h2 class="grp">${CITY[c]} <span class="city">${S.places.filter(p=>p.city===c&&p.done).length} of ${S.places.filter(p=>p.city===c).length} visited</span></h2><div class="pl-grid">`+l.map(p=>`<div class="pc${p.done?' done':''}"><h3>${esc(p.title)}</h3><p>${esc(p.why)}</p><div class="row">${ok(p.map)?`<a class="btn go" href="${esc(p.map)}" target="_blank" rel="noopener">Maps</a>`:''}<label class="tick"><input type="checkbox" data-done="${esc(p.id)}" ${p.done?'checked':''}> Visited</label><button class="btn ghost" data-edit="places:${esc(p.id)}">Edit</button></div></div>`).join('')+'</div>';
+  }
+  return (h||'<p class="empty">No places here yet.</p>')+'<p></p><button class="btn add" data-add="places">+ Add a place</button>';
+}
+const PC=['#d4306c','#1b7b96','#2f7a52','#c27a12'];
+const people=()=>S.people||['Aarthi','Ayesha','Priyanshu','Uday'];
+const av=p=>{const i=people().indexOf(p);return `<span class="av" style="background:${PC[(i<0?0:i)%4]}">${esc((p||'?')[0])}</span>`};
+const sumv=o=>Object.values(o||{}).reduce((a,b)=>a+(+b||0),0);
+function ledger(){
+  const P=people(),net={},cost={},paid={};P.forEach(p=>{net[p]=0;cost[p]=0;paid[p]=0});let T=0,R=0;
+  for(const m of S.money){const t=+m.total||0,sp=(m.split&&m.split.length)?m.split:P,pd=sumv(m.payers);T+=t;R+=pd;
+    for(const p of sp){cost[p]=(cost[p]||0)+t/sp.length;net[p]=(net[p]||0)-pd/sp.length}
+    for(const [p,v] of Object.entries(m.payers||{})){paid[p]=(paid[p]||0)+(+v||0);net[p]=(net[p]||0)+(+v||0)}}
+  const cr=P.filter(p=>net[p]>.5).map(p=>[p,net[p]]).sort((x,y)=>y[1]-x[1]),db=P.filter(p=>net[p]<-.5).map(p=>[p,-net[p]]).sort((x,y)=>y[1]-x[1]),tx=[];
+  let i=0,j=0;while(i<db.length&&j<cr.length){const v=Math.min(db[i][1],cr[j][1]);tx.push([db[i][0],cr[j][0],v]);db[i][1]-=v;cr[j][1]-=v;if(db[i][1]<.5)i++;if(cr[j][1]<.5)j++}
+  return {P,net,cost,paid,T,R,tx};
+}
+function payLine(m){
+  const P=people(),sp=(m.split&&m.split.length)?m.split:P,e=Object.entries(m.payers||{}).filter(([,v])=>+v>0),t=+m.total||0,pd=sumv(m.payers);
+  if(!e.length)return '<span class="z">No payment added yet</span>';
+  if(e.length===sp.length&&e.length>1&&e.every(([p,v])=>sp.includes(p)&&Math.abs(v-t/sp.length)<1))return 'Each paid their own share';
+  return e.map(([p,v])=>`<b>${esc(p)}</b> paid ${rs(v)}`).join(' · ');
+}
+function money(){
+  const L=ledger(),left=L.T-L.R;
+  let h=`<div class="tot"><div><b>${rs(L.T)}</b><span>Trip spend so far</span></div><div><b>${rs(L.R)}</b><span>Paid</span></div><div><b>${rs(left)}</b><span>Not paid or not added yet</span></div></div>`;
+  h+='<h2 class="grp">Who owes whom</h2>';
+  h+=L.tx.length?'<div class="set">'+L.tx.map(([a,b,v])=>`<div class="tx">${av(a)}<b>${esc(a)}</b><span class="ar">pays</span>${av(b)}<b>${esc(b)}</b><b class="amt">${rs(v)}</b></div>`).join('')+'</div>'
+    :'<p class="sq">Everyone is square right now. When one person pays for the group, add it to that cost with Edit and this will show who owes whom.</p>';
+  h+='<h2 class="grp">Each person</h2><div class="who">'+L.P.map(p=>{const n=L.net[p];return `<div class="pp">${av(p)}<b>${esc(p)}</b><span class="sm">Paid ${rs(L.paid[p])} · share ${rs(L.cost[p])}</span><span class="net ${n>.5?'pos':n<-.5?'neg':'zero'}">${n>.5?'Gets back '+rs(n):n<-.5?'Owes '+rs(-n):'All square'}</span></div>`}).join('')+'</div>';
+  h+='<h2 class="grp">Costs</h2>'+S.money.map(m=>{const t=+m.total||0,d=t-sumv(m.payers),sp=(m.split&&m.split.length)?m.split:people();return `<div class="ex"><div><h3>${esc(m.what)}</h3><p class="pay">${payLine(m)}</p><div class="sp">${sp.length===people().length?'<span>Split 4 ways</span>':sp.map(p=>`<span>${esc(p)}</span>`).join('')}</div></div><div class="rt"><b>${rs(t)}</b>${d>.5?`<span class="due">${rs(d)} still to pay</span>`:''}</div>${m.note?`<small>${esc(m.note)}</small>`:''}<div class="act"><button class="btn ghost" data-edit="money:${esc(m.id)}">Edit</button></div></div>`}).join('');
+  return h+'<p class="note">Shares only count money that has been paid. Unpaid balances, like hotel payments at check-in, show once someone pays and you add it.</p><button class="btn add" data-add="money">+ Add a cost</button>';
+}
+function render(){
+  const v=view();document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
+  chips();$('#view').innerHTML=v==='plan'?plan():v==='places'?places():money();
+  if(!writable)say('View only');
+}
+
+/* route picture */
+const svg=$('#route');
+function draw(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const sm=W<520,base=H-58;
+  const xs=[.07,.37,.67,.93].map(f=>f*W),cs=['blr','munnar','pondy','blr'];
+  const nm=sm?['BLR','Munnar','Pondy','Home']:['Bangalore','Munnar','Pondicherry','Home'];
+  const dt=['23 Dec night bus','26 Dec night bus','28 Dec night bus'];
+  let g='';
+  // Munnar hills with tea rows
+  const k=Math.min(1,Math.max(.55,W/820)),sc=x=>`transform="translate(${x} ${base}) scale(${k}) translate(${-x} ${-base})"`;
+  const mx=xs[1];g+=`<g ${sc(mx)}><path d="M${mx-150} ${base} Q${mx-80} ${base-110} ${mx-10} ${base-40} Q${mx+50} ${base-120} ${mx+140} ${base}Z" fill="#2c7a50"/><path d="M${mx-110} ${base} Q${mx-40} ${base-70} ${mx+30} ${base-20} Q${mx+80} ${base-70} ${mx+130} ${base}Z" fill="#3f9a63"/>`;
+  for(let i=0;i<5;i++)g+=`<path d="M${mx-95+i*8} ${base-8-i*9} q${55-i*6} -${12+i*3} ${110-i*12} 0" stroke="#7cc794" stroke-width="2" fill="none" opacity=".7"/>`;
+  g+='</g>';
+  // Pondy sea + sun
+  const px=xs[2];g+=`<g ${sc(px)}><circle cx="${px+40}" cy="${base-62}" r="24" fill="#ffc95c"/><rect x="${px-120}" y="${base-22}" width="250" height="22" rx="4" fill="#1b7b96"/>`;
+  for(let i=0;i<4;i++)g+=`<path d="M${px-110+i*60} ${base-12} q15 -8 30 0 t30 0" stroke="#bfe7f2" stroke-width="2" fill="none"/>`;
+  g+=`<path d="M${px-90} ${base-22} l0 -40 q-18 -6 -24 -2 q8 4 24 6" stroke="#f6d6e2" stroke-width="2" fill="#d4306c"/></g>`;
+  // city blocks
+  for(const q of [0,3]){const x=xs[q];g+=`<g ${sc(x)}>`;[[-30,46],[-12,70],[8,54],[24,38]].forEach(([dx,h],i)=>{g+=`<rect x="${x+dx}" y="${base-h}" width="${i%2?18:16}" height="${h}" fill="${i%2?'#6fae88':'#4f8f6a'}"/>`;for(let w=10;w<h-6;w+=12)g+=`<rect x="${x+dx+4}" y="${base-h+w}" width="4" height="5" fill="#e7f6ec" opacity=".6"/>`});g+='</g>'}
+  g+=`<rect x="0" y="${base}" width="${W}" height="2" fill="#bcdcc7" opacity=".5"/>`;
+  // path between stops
+  for(let i=0;i<3;i++){const a=xs[i],b=xs[i+1],m=(a+b)/2;g+=`<path d="M${a} ${base+18} Q${m} ${base+44} ${b} ${base+18}" stroke="#ffd9e6" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>`;if(!sm)g+=`<text x="${m}" y="${base+50}" text-anchor="middle" font-size="12" fill="#cfe6d6">${dt[i]}</text>`}
+  xs.forEach((x,i)=>{g+=`<g class="stop" data-city="${cs[i]}"><circle class="dot" cx="${x}" cy="${base+18}" r="8" fill="#fff" stroke="#d4306c" stroke-width="3"/><text x="${x}" y="${base+0}" dy="-${i===1?126:i===2?92:80}" text-anchor="middle" font-size="${sm?13:15}" font-weight="700" fill="#fff" font-family="DM Sans,sans-serif">${nm[i]}</text></g>`});
+  svg.innerHTML=g;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+/* edit sheet */
+const SPEC={items:[['title','Title'],['op','Operator / room'],['when','When'],['until','Until'],['place','Where'],['map','Location link (https://…)'],['dir','Directions link (https://…)'],['details','Notes, one per line','ta'],['status','Status','sel',[['booked','Booked'],['todo','To book']]],['kind','Type','sel',[['travel','Bus'],['drop','Get off'],['stay','Stay']]],['city','City','sel',[['blr','Bangalore'],['munnar','Munnar'],['pondy','Pondicherry']]]],
+ places:[['title','Place'],['why','Why go'],['map','Maps link (https://…)'],['city','City','sel',[['munnar','Munnar'],['pondy','Pondicherry'],['blr','Bangalore']]]],
+ money:[['what','What'],['total','Total cost ₹','num'],['note','Note']]};
+let cur=null;
+function open(col,id){
+  const isNew=!id;const obj=isNew?{id:col[0]+Date.now().toString(36),status:'booked',kind:'travel',city:'munnar',done:false,total:0,payers:{},split:people().slice()}:S[col].find(x=>x.id===id);if(!obj)return;
+  cur={col,obj,isNew};$('#fh').textContent=isNew?'Add':'Edit';$('#del').hidden=isNew;
+  $('#ff').innerHTML=SPEC[col].map(([k,l,t,o])=>{const v=esc(obj[k]??'');const id='f_'+k;
+    if(t==='ta')return `<label class="fld" for="${id}"><span>${l}</span><textarea id="${id}" name="${k}">${v}</textarea></label>`;
+    if(t==='sel')return `<label class="fld" for="${id}"><span>${l}</span><select id="${id}" name="${k}">${o.map(([a,b])=>`<option value="${a}"${obj[k]===a?' selected':''}>${b}</option>`).join('')}</select></label>`;
+    return `<label class="fld" for="${id}"><span>${l}</span><input id="${id}" name="${k}" ${t==='num'?'type="number" inputmode="numeric" min="0"':'type="text"'} value="${v}"></label>`}).join('');
+  if(col==='money'){const P=people(),sp=(obj.split&&obj.split.length)?obj.split:P;
+    $('#ff').innerHTML+=`<div class="fld"><span>Who paid, and how much</span>${P.map((p,i)=>`<label class="prow" for="pay_${i}"><span>${esc(p)}</span><input id="pay_${i}" name="pay_${i}" type="number" inputmode="numeric" min="0" placeholder="0" value="${+(obj.payers||{})[p]||''}"></label>`).join('')}<button class="btn" type="button" id="eachown">Each paid their own share</button></div><div class="fld"><span>Split between</span><div class="spc">${P.map((p,i)=>`<label for="sp_${i}"><input type="checkbox" id="sp_${i}" name="sp_${i}" ${sp.includes(p)?'checked':''}>${esc(p)}</label>`).join('')}</div></div>`}
+  $('#sheet').hidden=false;$('#ff input,#ff textarea')?.focus();
+}
+const close=()=>{$('#sheet').hidden=true;cur=null};
+$('#form').addEventListener('submit',e=>{e.preventDefault();if(!cur)return;const fd=new FormData(e.target);
+  for(const [k,,t] of SPEC[cur.col]){let v=fd.get(k)??'';cur.obj[k]=t==='num'?(+v||0):String(v).trim()}
+  if(cur.col==='money'){const P=people(),py={};P.forEach((p,i)=>{const v=+fd.get('pay_'+i)||0;if(v>0)py[p]=v});let sp=P.filter((p,i)=>fd.get('sp_'+i));if(!sp.length)sp=P.slice();cur.obj.payers=py;cur.obj.split=sp;delete cur.obj.paid;delete cur.obj.by}
+  if(cur.isNew)S[cur.col].push(cur.obj);close();render();save()});
+$('#cancel').addEventListener('click',close);
+$('#del').addEventListener('click',()=>{if(!cur)return;S[cur.col]=S[cur.col].filter(x=>x!==cur.obj);close();render();save()});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)close()});
+
+document.addEventListener('click',e=>{
+  if(e.target.id==='eachown'){const P=people(),t=+($('#f_total').value)||0,sp=P.filter((p,i)=>$('#sp_'+i).checked);P.forEach((p,i)=>{$('#pay_'+i).value=sp.includes(p)&&sp.length?Math.round(t/sp.length*100)/100:''});return}
+  const c=e.target.closest('.chip');if(c){const k=c.dataset.k;if(k==='hide')F.hide=!F.hide;else F[k]=F[k]===c.dataset.v&&c.dataset.v!=='all'?'all':c.dataset.v;keep();render();return}
+  const ed=e.target.closest('[data-edit]');if(ed){const [col,id]=ed.dataset.edit.split(':');open(col,id);return}
+  const ad=e.target.closest('[data-add]');if(ad){open(ad.dataset.add);return}
+  const st=e.target.closest('.stop');if(st){F.city=st.dataset.city;keep();render();$('.bar').scrollIntoView({behavior:'smooth'})}
+});
+let tm;document.addEventListener('change',e=>{const d=e.target.dataset.done;if(!d)return;const p=S.places.find(x=>x.id===d);if(p){p.done=e.target.checked;render();clearTimeout(tm);tm=setTimeout(save,1200)}});
+window.addEventListener('hashchange',render);
+
+/* saving for everyone */
+function doc(){return '<!DOCTYPE html>\n<html lang="en">\n<head>'+HEAD+'<style id="css">'+CSS+'</style></head>\n<body>\n'+CHROME+'\n<script type="application/json" id="data">'+JSON.stringify(S).replace(/</g,'\\u003c')+'<\/script>\n<script id="app">'+APP+'<\/script>\n</body>\n</html>'}
+async function save(){
+  if(!art){say('Ticks stay on this phone only');return}
+  say('Saving…');
+  try{await art.publish(doc());say('Saved for everyone')}
+  catch(err){const m=String(err&&(err.code||err.message||err));if(/not_granted|not_writer/.test(m)){writable=false;say('View only: ask Aarthi to edit')}else if(/conflict/.test(m)){say('Someone else just saved; reloading')}else say('Could not save, try again')}
+}
+render();
+if(window.claude&&window.claude.use)window.claude.use('artifact').then(a=>{art=a}).catch(()=>{});
+}</script>
+</body>
+</html>
